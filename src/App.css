@@ -1,0 +1,338 @@
+/* Clean Paper Notebook Design System for Khata (खाता) */
+
+:root {
+  --paper-bg: #FAF8F5;
+  --paper-card: #FFFFFF;
+  --paper-border: #E8E2D5;
+  --paper-line: #EEECDF;
+  --margin-line: #F4A261;
+  
+  --ink-primary: #1E293B;
+  --ink-secondary: #64748B;
+  --ink-muted: #94A3B8;
+
+  --chai-amber: #D97706;
+  --chai-light: #FEF3C7;
+  --emerald-paid: #059669;
+  --emerald-light: #D1FAE5;
+  --crimson-owed: #DC2626;
+  --crimson-light: #FEE2E2;
+
+  --font-hand: 'Kalam', cursive;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --shadow-notebook: 2px 3px 0px rgba(0, 0, 0, 0.06), 0px 10px 15px -3px rgba(0, 0, 0, 0.03);
+  --shadow-stamp: inset 0 0 0 2px currentColor;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 2.2rem;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.handwriting {
+  font-family: var(--font-hand);
+}
+
+/* Notebook Container */
+.notebook-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.notebook-header {
+  border-bottom: 2px dashed var(--paper-border);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-title {
+  font-family: var(--font-hand);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Notebook Cards */
+.paper-card {
+  background: var(--paper-card);
+  border: 1px solid var(--paper-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-notebook);
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.paper-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 2px 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.paper-card.margin-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--margin-line);
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+/* Grid Layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* Safe Daily Spend Metric Card */
+.metric-card {
+  background: #FFFDF9;
+  border: 2px solid #F3E8D3;
+  border-radius: 14px;
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* Stamp Badges */
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.stamp-badge.amber {
+  background: var(--chai-light);
+  color: var(--chai-amber);
+}
+
+.stamp-badge.emerald {
+  background: var(--emerald-light);
+  color: var(--emerald-paid);
+}
+
+.stamp-badge.crimson {
+  background: var(--crimson-light);
+  color: var(--crimson-owed);
+}
+
+/* Buttons */
+.btn-notebook {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--paper-border);
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.btn-notebook:hover {
+  background: #F4F1EA;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  border-color: var(--ink-primary);
+}
+
+.btn-primary:hover {
+  background: #334155;
+  color: #FFFFFF;
+}
+
+.btn-chai {
+  background: var(--chai-amber);
+  color: #FFFFFF;
+  border-color: var(--chai-amber);
+}
+
+.btn-chai:hover {
+  background: #B45309;
+}
+
+/* Input Fields */
+.input-notebook {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: #FAFAFA;
+  color: var(--ink-primary);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input-notebook:focus {
+  border-color: var(--chai-amber);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+}
+
+/* Custom Tabs */
+.notebook-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--paper-line);
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 0.65rem 1.2rem;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--ink-primary);
+}
+
+.tab-btn.active {
+  color: var(--chai-amber);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--chai-amber);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border: 1px solid var(--paper-border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 520px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Progress bar */
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: var(--paper-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Responsive adjust */
+@media (max-width: 640px) {
+  .notebook-page {
+    padding: 1rem 0.75rem;
+  }
+  .brand-title {
+    font-size: 1.75rem;
+  }
+  .metric-value {
+    font-size: 1.75rem;
+  }
+}
