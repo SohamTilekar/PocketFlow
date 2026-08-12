@@ -7,22 +7,43 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Node modules & build outputs
-node_modules
-dist
-dist-ssr
+# Node modules & dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
 *.local
 
-# Tauri Rust build target
-src-tauri/target/
+# Environment variables
+.env
+.env.local
+.env.*.local
+!.env.example
 
-# Editor directories and files
+# Tauri & Rust build artifacts
+src-tauri/target/
+src-tauri/gen/
+
+# IDE & Editor files
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+!.vscode/settings.json
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*.swp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
