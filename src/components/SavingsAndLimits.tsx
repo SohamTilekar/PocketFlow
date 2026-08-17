@@ -67,10 +67,10 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
       {/* Category Budget Limits Card */}
       <div className="paper-card">
         <div style={{ marginBottom: '1.25rem' }}>
-          <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--ink-primary)' }}>
+          <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--text-primary)' }}>
             🎯 Category Budget Limits (Current Month)
           </h2>
-          <p style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
+          <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
             Track actual spending against target category allowances.
           </p>
         </div>
@@ -86,8 +86,8 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
               <div
                 key={item.categoryId}
                 style={{
-                  background: '#FAF9F5',
-                  border: '1px solid var(--paper-border)',
+                  background: '#F8FAFC',
+                  border: '1px solid var(--card-border)',
                   borderRadius: '10px',
                   padding: '1rem',
                 }}
@@ -95,9 +95,9 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: catColor }} />
-                    <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--ink-primary)' }}>{catLabel}</span>
+                    <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>{catLabel}</span>
                   </div>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-secondary)' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                     ₹{spent.toLocaleString('en-IN')} / ₹{item.limitAmount.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -107,13 +107,13 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
                     className="progress-bar-fill"
                     style={{
                       width: `${percent}%`,
-                      background: percent >= 100 ? 'var(--crimson-owed)' : percent > 75 ? 'var(--chai-amber)' : catColor,
+                      background: percent >= 100 ? 'var(--status-danger)' : percent > 75 ? 'var(--brand-primary)' : catColor,
                     }}
                   />
                 </div>
 
                 {percent >= 100 && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--crimson-owed)', fontSize: '0.72rem', marginTop: '0.4rem', fontWeight: 600 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--status-danger)', fontSize: '0.72rem', marginTop: '0.4rem', fontWeight: 600 }}>
                     <AlertCircle size={13} />
                     <span>Over budget limit!</span>
                   </div>
@@ -128,15 +128,15 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
       <div className="paper-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
           <div>
-            <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--ink-primary)' }}>
+            <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--text-primary)' }}>
               🐷 Student Savings Goals & Piggy Bank
             </h2>
-            <p style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
               Set aside funds for trips, gadgets, or emergency reserves.
             </p>
           </div>
 
-          <button className="btn-notebook btn-chai" onClick={() => setShowAddGoal(!showAddGoal)}>
+          <button className="btn-notebook btn-primary" onClick={() => setShowAddGoal(!showAddGoal)}>
             <Plus size={16} />
             <span>Add Savings Goal</span>
           </button>
@@ -144,8 +144,8 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
 
         {/* Add Goal Form */}
         {showAddGoal && (
-          <form onSubmit={handleGoalSubmit} style={{ background: '#FAF9F5', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--paper-border)' }}>
-            <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--ink-primary)' }}>
+          <form onSubmit={handleGoalSubmit} style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--card-border)' }}>
+            <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>
               ✨ Create New Savings Target
             </h3>
 
@@ -213,7 +213,7 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
               <button type="button" className="btn-notebook" onClick={() => setShowAddGoal(false)}>
                 Cancel
               </button>
-              <button type="submit" className="btn-notebook btn-chai">
+              <button type="submit" className="btn-notebook btn-primary">
                 Save Goal
               </button>
             </div>
@@ -222,7 +222,7 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
 
         {/* Savings Goals Grid */}
         {vaultData.savingsGoals.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--ink-muted)', background: '#FAF9F5', borderRadius: '10px' }}>
+          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', background: '#F8FAFC', borderRadius: '10px' }}>
             No active savings goals. Click "Add Savings Goal" to set a target!
           </div>
         ) : (
@@ -232,30 +232,30 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
               const isCompleted = goal.savedAmount >= goal.targetAmount;
 
               return (
-                <div key={goal.id} style={{ background: '#FFFDF9', border: '1px solid var(--paper-border)', borderRadius: '12px', padding: '1.25rem' }}>
+                <div key={goal.id} style={{ background: '#FFFFFF', border: '1px solid var(--card-border)', borderRadius: '12px', padding: '1.25rem', boxShadow: 'var(--shadow-card)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--ink-primary)' }}>
+                      <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>
                         {goal.title}
                       </div>
-                      <span className="stamp-badge amber" style={{ fontSize: '0.7rem', marginTop: '0.2rem' }}>
+                      <span className="stamp-badge primary" style={{ fontSize: '0.7rem', marginTop: '0.2rem' }}>
                         {goal.category || 'Savings'}
                       </span>
                     </div>
 
                     {isCompleted ? (
-                      <span className="stamp-badge emerald">
+                      <span className="stamp-badge success">
                         <Award size={13} /> Completed
                       </span>
                     ) : (
-                      <span className="stamp-badge" style={{ background: '#F1F5F9', color: '#475569' }}>
+                      <span className="stamp-badge" style={{ background: 'var(--brand-light)', color: 'var(--brand-primary)' }}>
                         <Target size={13} /> {percent}%
                       </span>
                     )}
                   </div>
 
-                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--ink-primary)', marginBottom: '0.5rem' }}>
-                    ₹{goal.savedAmount.toLocaleString('en-IN')} <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--ink-secondary)' }}>/ ₹{goal.targetAmount.toLocaleString('en-IN')}</span>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                    ₹{goal.savedAmount.toLocaleString('en-IN')} <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-secondary)' }}>/ ₹{goal.targetAmount.toLocaleString('en-IN')}</span>
                   </div>
 
                   <div className="progress-bar-bg" style={{ marginBottom: '1rem' }}>
@@ -263,7 +263,7 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
                       className="progress-bar-fill"
                       style={{
                         width: `${percent}%`,
-                        background: isCompleted ? 'var(--emerald-paid)' : 'var(--chai-amber)',
+                        background: isCompleted ? 'var(--status-success)' : 'var(--brand-primary)',
                       }}
                     />
                   </div>
@@ -282,7 +282,7 @@ export const SavingsAndLimits: React.FC<SavingsAndLimitsProps> = ({
                         autoFocus
                         required
                       />
-                      <button type="submit" className="btn-notebook btn-chai" style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}>
+                      <button type="submit" className="btn-notebook btn-primary" style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}>
                         Add
                       </button>
                       <button type="button" className="btn-notebook" style={{ padding: '0.35rem 0.6rem', fontSize: '0.8rem' }} onClick={() => setContributingGoalId(null)}>

@@ -1,28 +1,130 @@
-/* Clean Paper Notebook Design System for Khata (खाता) */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --color-primary: #4F46E5;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #10B981;
+  --color-secondary-foreground: #FFFFFF;
+  --color-destructive: #F43F5E;
+  --color-destructive-foreground: #FFFFFF;
+  
+  --color-background: #F8FAFC; /* slate-50 */
+  --color-foreground: #0F172A; /* slate-900 */
+  
+  --color-card: #FFFFFF;
+  --color-card-foreground: #0F172A;
+  
+  --color-muted: #F1F5F9; /* slate-100 */
+  --color-muted-foreground: #64748B; /* slate-500 */
+  
+  --color-border: #E2E8F0; /* slate-200 */
+  
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper-bg: #FAF8F5;
-  --paper-card: #FFFFFF;
-  --paper-border: #E8E2D5;
-  --paper-line: #EEECDF;
-  --margin-line: #F4A261;
-  
-  --ink-primary: #1E293B;
-  --ink-secondary: #64748B;
-  --ink-muted: #94A3B8;
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+}
 
-  --chai-amber: #D97706;
-  --chai-light: #FEF3C7;
-  --emerald-paid: #059669;
-  --emerald-light: #D1FAE5;
-  --crimson-owed: #DC2626;
-  --crimson-light: #FEE2E2;
+.dark {
+  --color-background: #0F172A;
+  --color-foreground: #F8FAFC;
+  --color-card: #1E293B;
+  --color-card-foreground: #F8FAFC;
+  --color-muted: #334155;
+  --color-muted-foreground: #94A3B8;
+  --color-border: #334155;
+}
 
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbar for clean UI */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slideRight {
+  0% { transform: translateX(-20px) scale(0.8); opacity: 0; }
+  100% { transform: translateX(20px) scale(1); opacity: 1; }
+}
+
+@keyframes slideLeft {
+  0% { transform: translateX(20px) scale(0.8); opacity: 0; }
+  100% { transform: translateX(-20px) scale(1); opacity: 1; }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+/* Modern Corporate Dashboard Theme for Khata (खाता) */
+
+:root {
+  /* Application Surfaces & Backgrounds */
+  --app-bg: #F4F7FB;
+  --card-bg: #FFFFFF;
+  --card-border: #E2E8F0;
+  --divider-line: #E2E8F0;
+  --accent-line: #0F2C59;
+
+  /* Typography Colors */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+
+  /* Brand Palette (Deep Navy Blue) */
+  --brand-primary: #0F2C59;
+  --brand-hover: #1A365D;
+  --brand-light: #EBF3FA;
+
+  /* Status & Indicator Colors */
+  --status-success: #059669;
+  --status-success-light: #D1FAE5;
+  --status-danger: #DC2626;
+  --status-danger-light: #FEE2E2;
+  --status-warning: #D97706;
+  --status-warning-light: #FEF3C7;
+
+  /* Typography */
   --font-hand: 'Kalam', cursive;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  
-  --shadow-notebook: 2px 3px 0px rgba(0, 0, 0, 0.06), 0px 10px 15px -3px rgba(0, 0, 0, 0.03);
-  --shadow-stamp: inset 0 0 0 2px currentColor;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --shadow-stamp: inset 0 0 0 1.5px currentColor;
+
+  /* Legacy Backward-Compatibility Aliases */
+  --paper-bg: var(--app-bg);
+  --paper-card: var(--card-bg);
+  --paper-border: var(--card-border);
+  --paper-line: var(--divider-line);
+  --margin-line: var(--accent-line);
+  --ink-primary: var(--text-primary);
+  --ink-secondary: var(--text-secondary);
+  --ink-muted: var(--text-muted);
+  --chai-amber: var(--brand-primary);
+  --chai-light: var(--brand-light);
+  --emerald-paid: var(--status-success);
+  --emerald-light: var(--status-success-light);
+  --crimson-owed: var(--status-danger);
+  --crimson-light: var(--status-danger-light);
+  --shadow-notebook: var(--shadow-card);
 }
 
 * {
@@ -33,10 +135,8 @@
 
 body {
   font-family: var(--font-body);
-  background-color: var(--paper-bg);
-  color: var(--ink-primary);
-  background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
-  background-size: 100% 2.2rem;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
   line-height: 1.5;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -46,7 +146,7 @@ body {
   font-family: var(--font-hand);
 }
 
-/* Notebook Container */
+/* Notebook / Dashboard Container */
 .notebook-page {
   max-width: 1080px;
   margin: 0 auto;
@@ -55,7 +155,7 @@ body {
 }
 
 .notebook-header {
-  border-bottom: 2px dashed var(--paper-border);
+  border-bottom: 1px solid var(--card-border);
   padding-bottom: 1rem;
   margin-bottom: 1.5rem;
   display: flex;
@@ -69,7 +169,7 @@ body {
   font-family: var(--font-hand);
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -77,35 +177,38 @@ body {
 
 .brand-subtitle {
   font-size: 0.85rem;
-  color: var(--ink-secondary);
+  color: var(--text-secondary);
   font-family: var(--font-body);
   font-weight: 500;
 }
 
-/* Notebook Cards */
-.paper-card {
-  background: var(--paper-card);
-  border: 1px solid var(--paper-border);
+/* Cards */
+.paper-card,
+.dashboard-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   padding: 1.25rem;
-  box-shadow: var(--shadow-notebook);
+  box-shadow: var(--shadow-card);
   position: relative;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.paper-card:hover {
+.paper-card:hover,
+.dashboard-card:hover {
   transform: translateY(-2px);
-  box-shadow: 2px 6px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card-hover);
 }
 
-.paper-card.margin-accent::before {
+.paper-card.margin-accent::before,
+.dashboard-card.margin-accent::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   bottom: 0;
   width: 4px;
-  background-color: var(--margin-line);
+  background-color: var(--accent-line);
   border-top-left-radius: 12px;
   border-bottom-left-radius: 12px;
 }
@@ -123,21 +226,22 @@ body {
   gap: 1rem;
 }
 
-/* Safe Daily Spend Metric Card */
+/* Metric Cards */
 .metric-card {
-  background: #FFFDF9;
-  border: 2px solid #F3E8D3;
-  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
   padding: 1.25rem;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .metric-value {
   font-size: 2.2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ink-primary);
+  color: var(--text-primary);
 }
 
 .metric-label {
@@ -145,105 +249,110 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: var(--ink-secondary);
+  color: var(--text-secondary);
 }
 
-/* Stamp Badges */
+/* Stamp Badges / Status Badges */
 .stamp-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 6px;
   font-size: 0.78rem;
   font-weight: 600;
   font-family: var(--font-body);
 }
 
+.stamp-badge.primary,
+.stamp-badge.brand,
 .stamp-badge.amber {
-  background: var(--chai-light);
-  color: var(--chai-amber);
+  background: var(--brand-light);
+  color: var(--brand-primary);
 }
 
+.stamp-badge.success,
 .stamp-badge.emerald {
-  background: var(--emerald-light);
-  color: var(--emerald-paid);
+  background: var(--status-success-light);
+  color: var(--status-success);
 }
 
+.stamp-badge.danger,
 .stamp-badge.crimson {
-  background: var(--crimson-light);
-  color: var(--crimson-owed);
+  background: var(--status-danger-light);
+  color: var(--status-danger);
+}
+
+.stamp-badge.warning {
+  background: var(--status-warning-light);
+  color: var(--status-warning);
 }
 
 /* Buttons */
-.btn-notebook {
+.btn-notebook,
+.btn-secondary {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
-  border: 1px solid var(--paper-border);
+  border: 1px solid var(--card-border);
   background: #FFFFFF;
-  color: var(--ink-primary);
+  color: var(--text-primary);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
-.btn-notebook:hover {
-  background: #F4F1EA;
+.btn-notebook:hover,
+.btn-secondary:hover {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
   transform: translateY(-1px);
 }
 
-.btn-primary {
-  background: var(--ink-primary);
-  color: #FFFFFF;
-  border-color: var(--ink-primary);
-}
-
-.btn-primary:hover {
-  background: #334155;
-  color: #FFFFFF;
-}
-
+.btn-primary,
 .btn-chai {
-  background: var(--chai-amber);
+  background: var(--brand-primary);
   color: #FFFFFF;
-  border-color: var(--chai-amber);
+  border-color: var(--brand-primary);
 }
 
+.btn-primary:hover,
 .btn-chai:hover {
-  background: #B45309;
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #FFFFFF;
 }
 
 /* Input Fields */
 .input-notebook {
   width: 100%;
   padding: 0.65rem 0.9rem;
-  border: 1px solid var(--paper-border);
+  border: 1px solid var(--card-border);
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: 0.95rem;
-  background: #FAFAFA;
-  color: var(--ink-primary);
+  background: #FFFFFF;
+  color: var(--text-primary);
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .input-notebook:focus {
-  border-color: var(--chai-amber);
+  border-color: var(--brand-primary);
   background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.12);
 }
 
-/* Custom Tabs */
+/* Navigation Tabs */
 .notebook-tabs {
   display: flex;
   gap: 0.5rem;
-  border-bottom: 2px solid var(--paper-line);
+  border-bottom: 2px solid var(--divider-line);
   margin-bottom: 1.5rem;
   overflow-x: auto;
 }
@@ -251,9 +360,9 @@ body {
 .tab-btn {
   padding: 0.65rem 1.2rem;
   font-family: var(--font-hand);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--ink-secondary);
+  color: var(--text-secondary);
   border: none;
   background: transparent;
   cursor: pointer;
@@ -263,11 +372,11 @@ body {
 }
 
 .tab-btn:hover {
-  color: var(--ink-primary);
+  color: var(--text-primary);
 }
 
 .tab-btn.active {
-  color: var(--chai-amber);
+  color: var(--brand-primary);
 }
 
 .tab-btn.active::after {
@@ -277,7 +386,7 @@ body {
   left: 0;
   right: 0;
   height: 3px;
-  background-color: var(--chai-amber);
+  background-color: var(--brand-primary);
   border-radius: 3px 3px 0 0;
 }
 
@@ -288,8 +397,8 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(3px);
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -299,12 +408,12 @@ body {
 
 .modal-content {
   background: #FFFFFF;
-  border: 1px solid var(--paper-border);
+  border: 1px solid var(--card-border);
   border-radius: 16px;
   width: 100%;
   max-width: 520px;
   padding: 1.5rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.2);
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -313,7 +422,7 @@ body {
 .progress-bar-bg {
   width: 100%;
   height: 8px;
-  background: var(--paper-line);
+  background: var(--divider-line);
   border-radius: 999px;
   overflow: hidden;
 }

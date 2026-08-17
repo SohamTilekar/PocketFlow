@@ -54,16 +54,16 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
       {/* Title & Action */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
         <div>
-          <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--ink-primary)' }}>
+          <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--text-primary)' }}>
             📝 Daily Expenses & Transactions Ledger
           </h2>
-          <p style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
+          <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
             {vaultData.expenses.length} entries recorded in modular file storage
           </p>
         </div>
 
         <button
-          className="btn-notebook btn-chai"
+          className="btn-notebook btn-primary"
           onClick={() => setShowAddForm(!showAddForm)}
         >
           <Plus size={18} />
@@ -73,8 +73,8 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
 
       {/* Add Expense Form */}
       {showAddForm && (
-        <form onSubmit={handleSubmit} style={{ background: '#FAF9F5', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--paper-border)' }}>
-          <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--ink-primary)' }}>
+        <form onSubmit={handleSubmit} style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--card-border)' }}>
+          <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>
             ✨ New Expense Entry
           </h3>
 
@@ -174,7 +174,7 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
             <button type="button" className="btn-notebook" onClick={() => setShowAddForm(false)}>
               Cancel
             </button>
-            <button type="submit" className="btn-notebook btn-chai">
+            <button type="submit" className="btn-notebook btn-primary">
               Save Expense to Vault
             </button>
           </div>
@@ -184,7 +184,7 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
       {/* Filter and Search Bar */}
       <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
         <div style={{ position: 'relative', flex: 1, minWidth: '220px' }}>
-          <Search size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--ink-muted)' }} />
+          <Search size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
           <input
             type="text"
             className="input-notebook"
@@ -196,7 +196,7 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Filter size={16} color="var(--ink-secondary)" />
+          <Filter size={16} color="var(--text-secondary)" />
           <select
             className="input-notebook"
             style={{ minWidth: '160px' }}
@@ -215,7 +215,7 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
 
       {/* Expense List Table / Cards */}
       {filteredExpenses.length === 0 ? (
-        <div style={{ textTransform: 'none', textAlign: 'center', padding: '3rem 1rem', color: 'var(--ink-muted)', background: '#FAF9F5', borderRadius: '10px', border: '1px dashed var(--paper-border)' }}>
+        <div style={{ textTransform: 'none', textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-muted)', background: '#F8FAFC', borderRadius: '10px', border: '1px dashed var(--card-border)' }}>
           No expense entries found matching your search.
         </div>
       ) : (
@@ -233,7 +233,7 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
                   justifyContent: 'space-between',
                   padding: '0.85rem 1rem',
                   background: '#FFFFFF',
-                  border: '1px solid var(--paper-border)',
+                  border: '1px solid var(--card-border)',
                   borderRadius: '10px',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
                   gap: '1rem',
@@ -251,10 +251,10 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
                     }}
                   />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--ink-primary)' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
                       {item.title}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: '0.15rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
                         <Tag size={12} color={catColor} />
                         <strong>{catLabel}</strong>
@@ -265,13 +265,13 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
                         {item.date}
                       </span>
                       <span>•</span>
-                      <span className="stamp-badge amber" style={{ fontSize: '0.7rem', padding: '0.1rem 0.4rem' }}>
+                      <span className="stamp-badge primary" style={{ fontSize: '0.7rem', padding: '0.1rem 0.4rem' }}>
                         {item.paymentMode === 'upi' ? <CreditCard size={11} /> : <Banknote size={11} />}
                         {item.paymentMode.toUpperCase()}
                       </span>
                     </div>
                     {item.notes && (
-                      <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: '0.2rem', fontStyle: 'italic' }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.2rem', fontStyle: 'italic' }}>
                         "{item.notes}"
                       </div>
                     )}
@@ -279,7 +279,7 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--ink-primary)' }}>
+                  <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     ₹{item.amount.toLocaleString('en-IN')}
                   </div>
 
@@ -287,7 +287,7 @@ export const ExpenseTracker: React.FC<ExpenseTrackerProps> = ({ vaultData, onAdd
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: 'var(--crimson-owed)',
+                      color: 'var(--status-danger)',
                       cursor: 'pointer',
                       padding: '0.4rem',
                       borderRadius: '6px',

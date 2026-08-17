@@ -47,12 +47,12 @@ export const DailySafeSpendCard: React.FC<DailySafeSpendCardProps> = ({ vaultDat
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <ShieldCheck size={24} color="var(--chai-amber)" />
-            <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--ink-primary)' }}>
+            <ShieldCheck size={24} color="var(--brand-primary)" />
+            <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--text-primary)' }}>
               Today's Safe Daily Spend limit
             </h2>
           </div>
-          <p style={{ fontSize: '0.85rem', color: 'var(--ink-secondary)', marginTop: '0.2rem' }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
             Calculated after deducting savings goal & previous expenses across remaining {daysRemaining} days.
           </p>
         </div>
@@ -72,7 +72,7 @@ export const DailySafeSpendCard: React.FC<DailySafeSpendCardProps> = ({ vaultDat
       </div>
 
       {isEditing && (
-        <form onSubmit={handleSaveBudget} style={{ background: '#FAF9F5', padding: '1rem', borderRadius: '10px', marginBottom: '1.25rem', border: '1px dashed var(--paper-border)' }}>
+        <form onSubmit={handleSaveBudget} style={{ background: '#F8FAFC', padding: '1rem', borderRadius: '10px', marginBottom: '1.25rem', border: '1px dashed var(--card-border)' }}>
           <div className="grid-2" style={{ gap: '1rem', marginBottom: '1rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.3rem' }}>
@@ -101,7 +101,7 @@ export const DailySafeSpendCard: React.FC<DailySafeSpendCardProps> = ({ vaultDat
               />
             </div>
           </div>
-          <button type="submit" className="btn-notebook btn-chai" style={{ width: '100%', justifyContent: 'center' }}>
+          <button type="submit" className="btn-notebook btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
             Save Budget Configuration
           </button>
         </form>
@@ -109,14 +109,14 @@ export const DailySafeSpendCard: React.FC<DailySafeSpendCardProps> = ({ vaultDat
 
       {/* Main Metric Cards */}
       <div className="grid-3" style={{ marginBottom: '1.25rem' }}>
-        <div className="metric-card" style={{ background: remainingBudget < 0 ? '#FEF2F2' : '#FFFDF9' }}>
-          <div className="metric-label" style={{ color: remainingBudget < 0 ? 'var(--crimson-owed)' : 'var(--chai-amber)' }}>
+        <div className="metric-card" style={{ background: remainingBudget < 0 ? '#FEF2F2' : '#FFFFFF' }}>
+          <div className="metric-label" style={{ color: remainingBudget < 0 ? 'var(--status-danger)' : 'var(--brand-primary)' }}>
             Safe Spend / Day
           </div>
-          <div className="metric-value" style={{ color: remainingBudget < 0 ? 'var(--crimson-owed)' : 'var(--ink-primary)' }}>
+          <div className="metric-value" style={{ color: remainingBudget < 0 ? 'var(--status-danger)' : 'var(--text-primary)' }}>
             ₹{safeSpendPerDay.toLocaleString('en-IN')}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}>
             <Calendar size={13} />
             <span>{daysRemaining} days left in {now.toLocaleString('default', { month: 'long' })}</span>
           </div>
@@ -127,7 +127,7 @@ export const DailySafeSpendCard: React.FC<DailySafeSpendCardProps> = ({ vaultDat
           <div className="metric-value">
             ₹{Math.max(0, remainingBudget).toLocaleString('en-IN')}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}>
             <TrendingUp size={13} />
             <span>From Net Budget of ₹{netSpendableBudget.toLocaleString('en-IN')}</span>
           </div>
@@ -138,7 +138,7 @@ export const DailySafeSpendCard: React.FC<DailySafeSpendCardProps> = ({ vaultDat
           <div className="metric-value">
             ₹{monthlyStipend.toLocaleString('en-IN')}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--emerald-paid)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--status-success)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}>
             <Sparkles size={13} />
             <span>₹{savingsAllocation.toLocaleString('en-IN')} allocated to Savings</span>
           </div>
@@ -156,12 +156,12 @@ export const DailySafeSpendCard: React.FC<DailySafeSpendCardProps> = ({ vaultDat
             className="progress-bar-fill"
             style={{
               width: `${percentSpent}%`,
-              background: percentSpent > 90 ? 'var(--crimson-owed)' : percentSpent > 70 ? 'var(--chai-amber)' : 'var(--emerald-paid)',
+              background: percentSpent > 90 ? 'var(--status-danger)' : percentSpent > 70 ? 'var(--brand-primary)' : 'var(--status-success)',
             }}
           />
         </div>
         {percentSpent > 85 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--crimson-owed)', fontSize: '0.78rem', marginTop: '0.5rem', fontWeight: 600 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--status-danger)', fontSize: '0.78rem', marginTop: '0.5rem', fontWeight: 600 }}>
             <AlertTriangle size={15} />
             <span>Warning: You have used {percentSpent}% of your monthly spendable budget!</span>
           </div>

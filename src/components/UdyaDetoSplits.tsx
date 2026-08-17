@@ -119,10 +119,10 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
       {/* Header & Controls */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
         <div>
-          <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--ink-primary)' }}>
+          <h2 className="handwriting" style={{ fontSize: '1.75rem', color: 'var(--text-primary)' }}>
             🤝 "Udya Deto" Friend Splits & Ledger
           </h2>
-          <p style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
+          <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
             Track hostel canteen splits, Xerox bills, and peer-to-peer IOUs.
           </p>
         </div>
@@ -133,7 +133,7 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
             <span>Add Friend Profile</span>
           </button>
 
-          <button className="btn-notebook btn-chai" onClick={() => setShowAddSplit(!showAddSplit)}>
+          <button className="btn-notebook btn-primary" onClick={() => setShowAddSplit(!showAddSplit)}>
             <Plus size={16} />
             <span>Create Split Bill</span>
           </button>
@@ -143,15 +143,15 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
       {/* Summary Cards */}
       <div className="grid-2" style={{ gap: '1rem', marginBottom: '1.5rem' }}>
         <div className="metric-card" style={{ background: '#F0FDF4', borderColor: '#BBF7D0' }}>
-          <div className="metric-label" style={{ color: 'var(--emerald-paid)' }}>Friends Owe You</div>
-          <div className="metric-value" style={{ color: 'var(--emerald-paid)' }}>
+          <div className="metric-label" style={{ color: 'var(--status-success)' }}>Friends Owe You</div>
+          <div className="metric-value" style={{ color: 'var(--status-success)' }}>
             ₹{totalFriendsOweMe.toLocaleString('en-IN')}
           </div>
         </div>
 
         <div className="metric-card" style={{ background: '#FEF2F2', borderColor: '#FECACA' }}>
-          <div className="metric-label" style={{ color: 'var(--crimson-owed)' }}>You Owe Friends</div>
-          <div className="metric-value" style={{ color: 'var(--crimson-owed)' }}>
+          <div className="metric-label" style={{ color: 'var(--status-danger)' }}>You Owe Friends</div>
+          <div className="metric-value" style={{ color: 'var(--status-danger)' }}>
             ₹{totalIOweFriends.toLocaleString('en-IN')}
           </div>
         </div>
@@ -159,8 +159,8 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
 
       {/* Add Friend Form */}
       {showAddFriend && (
-        <form onSubmit={handleFriendSubmit} style={{ background: '#FAF9F5', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--paper-border)' }}>
-          <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--ink-primary)' }}>
+        <form onSubmit={handleFriendSubmit} style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--card-border)' }}>
+          <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>
             👤 Add New Friend Profile
           </h3>
 
@@ -233,7 +233,7 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
             <button type="button" className="btn-notebook" onClick={() => setShowAddFriend(false)}>
               Cancel
             </button>
-            <button type="submit" className="btn-notebook btn-chai">
+            <button type="submit" className="btn-notebook btn-primary">
               Save Friend Profile
             </button>
           </div>
@@ -242,8 +242,8 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
 
       {/* Add Split Bill Form */}
       {showAddSplit && (
-        <form onSubmit={handleSplitSubmit} style={{ background: '#FAF9F5', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--paper-border)' }}>
-          <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--ink-primary)' }}>
+        <form onSubmit={handleSplitSubmit} style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid var(--card-border)' }}>
+          <h3 className="handwriting" style={{ fontSize: '1.3rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>
             💸 Create New Split Bill
           </h3>
 
@@ -348,7 +348,7 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
             <button type="button" className="btn-notebook" onClick={() => setShowAddSplit(false)}>
               Cancel
             </button>
-            <button type="submit" className="btn-notebook btn-chai">
+            <button type="submit" className="btn-notebook btn-primary">
               Create Split Entry
             </button>
           </div>
@@ -358,29 +358,29 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
       {/* Friends Directory Cards */}
       {vaultData.friends.length > 0 && (
         <div style={{ marginBottom: '1.5rem' }}>
-          <h3 className="handwriting" style={{ fontSize: '1.25rem', marginBottom: '0.75rem', color: 'var(--ink-primary)' }}>
+          <h3 className="handwriting" style={{ fontSize: '1.25rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
             👥 Friends Contacts & UPI Directory
           </h3>
           <div className="grid-3" style={{ gap: '0.75rem' }}>
             {vaultData.friends.map(f => (
-              <div key={f.id} style={{ background: '#FAF9F5', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--paper-border)' }}>
+              <div key={f.id} style={{ background: '#F8FAFC', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--card-border)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
                   <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: f.avatarColor || '#F59E0B', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>
                     {f.name.charAt(0)}
                   </div>
-                  <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-primary)' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-primary)' }}>
                     {f.name}
                   </div>
                 </div>
 
                 {f.upiId && (
-                  <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                    <QrCode size={12} color="var(--chai-amber)" />
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                    <QrCode size={12} color="var(--brand-primary)" />
                     <span>{f.upiId}</span>
                   </div>
                 )}
                 {f.phone && (
-                  <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <Phone size={12} />
                     <span>{f.phone}</span>
                   </div>
@@ -392,12 +392,12 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
       )}
 
       {/* Splits List */}
-      <h3 className="handwriting" style={{ fontSize: '1.4rem', marginBottom: '0.85rem', color: 'var(--ink-primary)' }}>
+      <h3 className="handwriting" style={{ fontSize: '1.4rem', marginBottom: '0.85rem', color: 'var(--text-primary)' }}>
         📜 Active & Recent Split Bills
       </h3>
 
       {vaultData.splits.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--ink-muted)', background: '#FAF9F5', borderRadius: '10px' }}>
+        <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', background: '#F8FAFC', borderRadius: '10px' }}>
           No split bill records found. Click "Create Split Bill" to add one!
         </div>
       ) : (
@@ -408,24 +408,24 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
               : vaultData.friends.find(f => f.id === split.paidByFriendId)?.name || 'Friend';
 
             return (
-              <div key={split.id} style={{ background: '#FFFFFF', border: '1px solid var(--paper-border)', borderRadius: '12px', padding: '1rem', boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
+              <div key={split.id} style={{ background: '#FFFFFF', border: '1px solid var(--card-border)', borderRadius: '12px', padding: '1rem', boxShadow: 'var(--shadow-card)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.6rem' }}>
                   <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--ink-primary)' }}>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {split.title}
                     </h4>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       Paid by <strong>{payerName}</strong> on {split.date}
                     </div>
                   </div>
 
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--ink-primary)' }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     ₹{split.totalAmount.toLocaleString('en-IN')}
                   </div>
                 </div>
 
                 {/* Participant breakdown */}
-                <div style={{ background: '#FAF9F5', borderRadius: '8px', padding: '0.6rem 0.8rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                <div style={{ background: '#F8FAFC', borderRadius: '8px', padding: '0.6rem 0.8rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                   {split.participants.map(p => {
                     const isSelf = p.friendId === 'self';
                     const friendObj = isSelf ? null : vaultData.friends.find(f => f.id === p.friendId);
@@ -435,11 +435,11 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
                       <div key={p.friendId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                           {p.settled ? (
-                            <CheckCircle size={15} color="var(--emerald-paid)" />
+                            <CheckCircle size={15} color="var(--status-success)" />
                           ) : (
-                            <Clock size={15} color="var(--crimson-owed)" />
+                            <Clock size={15} color="var(--status-danger)" />
                           )}
-                          <span style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>{name}:</span>
+                          <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{name}:</span>
                           <span>₹{p.shareAmount}</span>
                         </div>
 
@@ -450,7 +450,7 @@ export const UdyaDetoSplits: React.FC<UdyaDetoSplitsProps> = ({
                               <a
                                 href={`upi://pay?pa=${friendObj.upiId}&pn=${encodeURIComponent(friendObj.name)}&am=${p.shareAmount}&cu=INR`}
                                 className="btn-notebook"
-                                style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', background: '#FEF3C7', borderColor: '#FDE68A', color: '#B45309' }}
+                                style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', background: '#EBF3FA', borderColor: '#CBD5E1', color: 'var(--brand-primary)' }}
                                 target="_blank"
                                 rel="noreferrer"
                               >

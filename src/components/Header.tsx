@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({ vaultData, onOpenSyncModal }) =>
       <div>
         <div className="brand-title">
           <span>Khata</span>
-          <span style={{ fontSize: '1.5rem', color: 'var(--chai-amber)' }}>खाता</span>
+          <span style={{ fontSize: '1.5rem', color: 'var(--brand-primary)' }}>खाता</span>
         </div>
         <div className="brand-subtitle">
           Modular Syncthing-Powered Student Expense Ledger & Safe Spend
@@ -50,27 +50,27 @@ export const Header: React.FC<HeaderProps> = ({ vaultData, onOpenSyncModal }) =>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-          <div className="stamp-badge amber" title="Spent this month">
+          <div className="stamp-badge primary" title="Spent this month">
             <Wallet size={14} />
             <span>₹{totalSpentThisMonth.toLocaleString('en-IN')} Spent</span>
           </div>
 
           {friendOwesMe > 0 && (
-            <div className="stamp-badge emerald" title="Friends owe you">
+            <div className="stamp-badge success" title="Friends owe you">
               <ArrowDownLeft size={14} />
               <span>+₹{friendOwesMe.toLocaleString('en-IN')}</span>
             </div>
           )}
 
           {iOweFriend > 0 && (
-            <div className="stamp-badge crimson" title="You owe friends">
+            <div className="stamp-badge danger" title="You owe friends">
               <ArrowUpRight size={14} />
               <span>-₹{iOweFriend.toLocaleString('en-IN')}</span>
             </div>
           )}
         </div>
 
-        <button className="btn-notebook btn-chai" onClick={onOpenSyncModal}>
+        <button className="btn-notebook btn-primary" onClick={onOpenSyncModal}>
           <FolderSync size={18} />
           <span>{activeFolder ? `Vault: ${activeFolder}` : 'Syncthing Vault'}</span>
         </button>

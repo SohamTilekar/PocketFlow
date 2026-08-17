@@ -111,13 +111,13 @@ export const SyncthingVaultModal: React.FC<SyncthingModalProps> = ({
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={e => e.stopPropagation()} style={{ maxWidth: '640px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-          <FolderSync size={26} color="var(--chai-amber)" />
-          <h3 className="handwriting" style={{ fontSize: '1.8rem', color: 'var(--ink-primary)' }}>
+          <FolderSync size={26} color="var(--brand-primary)" />
+          <h3 className="handwriting" style={{ fontSize: '1.8rem', color: 'var(--text-primary)' }}>
             📁 Select Local Syncthing Vault Folder
           </h3>
         </div>
 
-        <p style={{ fontSize: '0.85rem', color: 'var(--ink-secondary)', marginBottom: '1.25rem', lineHeight: 1.5 }}>
+        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.25rem', lineHeight: 1.5 }}>
           Select your local <strong>Syncthing synced folder</strong> (e.g. <code>/Documents/KhataVault</code>) directly in the app. Khata will automatically read and manage independent modular JSON files inside it!
         </p>
 
@@ -148,7 +148,7 @@ export const SyncthingVaultModal: React.FC<SyncthingModalProps> = ({
         {/* Primary Folder Selector Button */}
         <div style={{ marginBottom: '1.25rem' }}>
           <button
-            className="btn-notebook btn-chai"
+            className="btn-notebook btn-primary"
             style={{ width: '100%', justifyContent: 'center', padding: '0.85rem', fontSize: '1rem' }}
             onClick={handleSelectFolder}
           >
@@ -160,8 +160,8 @@ export const SyncthingVaultModal: React.FC<SyncthingModalProps> = ({
         {/* Modular Vault Folder Breakdown */}
         <div
           style={{
-            background: '#FAF9F5',
-            border: '1px solid var(--paper-border)',
+            background: '#F8FAFC',
+            border: '1px solid var(--card-border)',
             borderRadius: '12px',
             padding: '1rem',
             marginBottom: '1.25rem',
@@ -169,12 +169,12 @@ export const SyncthingVaultModal: React.FC<SyncthingModalProps> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.5rem', fontWeight: 600 }}>
             <span>Active Vault Folder Structure:</span>
-            <span className="stamp-badge emerald">{vaultFiles.length} Independent Files</span>
+            <span className="stamp-badge success">{vaultFiles.length} Independent Files</span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.78rem', color: 'var(--ink-secondary)', marginTop: '0.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <FileCode size={14} color="#D97706" />
+              <FileCode size={14} color="var(--brand-primary)" />
               <span><code>KhataVault/config.json</code> (Monthly budget allowance)</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -238,9 +238,9 @@ export const SyncthingVaultModal: React.FC<SyncthingModalProps> = ({
           </button>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', paddingTop: '0.5rem', borderTop: '1px dashed var(--paper-line)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', paddingTop: '0.5rem', borderTop: '1px dashed var(--divider-line)' }}>
           <button
-            style={{ background: 'none', border: 'none', color: 'var(--crimson-owed)', fontSize: '0.78rem', cursor: 'pointer', textDecoration: 'underline' }}
+            style={{ background: 'none', border: 'none', color: 'var(--status-danger)', fontSize: '0.78rem', cursor: 'pointer', textDecoration: 'underline' }}
             onClick={() => {
               if (confirm('Reset all modular vault files to sample student entries?')) {
                 resetModularVault();
